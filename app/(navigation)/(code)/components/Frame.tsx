@@ -648,6 +648,99 @@ const WrappedFrame = () => {
   );
 };
 
+const MainframeFrame = () => {
+  const darkMode = useAtomValue(themeDarkModeAtom);
+  const [padding] = useAtom(paddingAtom);
+  const [showBackground] = useAtom(showBackgroundAtom);
+
+  return (
+    <div
+      className={classNames(
+        styles.frame,
+        showBackground && styles.mainframeFrame,
+        darkMode && styles.mainframeFrameDarkMode,
+        !darkMode && styles.mainframeFrameLightMode,
+        !showBackground && styles.noBackground,
+      )}
+      style={{ padding }}
+    >
+      {!showBackground && <div data-ignore-in-export className={styles.transparentPattern}></div>}
+      <div className={styles.mainframeWindow}>
+        <Editor />
+      </div>
+    </div>
+  );
+};
+
+const MainframeProFrame = () => {
+  const darkMode = useAtomValue(themeDarkModeAtom);
+  const [padding] = useAtom(paddingAtom);
+  const [showBackground] = useAtom(showBackgroundAtom);
+  const [fileName, setFileName] = useAtom(fileNameAtom);
+  const flashShown = useAtomValue(flashShownAtom);
+
+  return (
+    <div
+      className={classNames(
+        styles.frame,
+        showBackground && styles.mainframeProFrame,
+        darkMode && styles.mainframeProFrameDarkMode,
+        !darkMode && styles.mainframeProFrameLightMode,
+        !showBackground && styles.noBackground,
+      )}
+      style={{ padding }}
+    >
+      {!showBackground && <div data-ignore-in-export className={styles.transparentPattern}></div>}
+      <div className={styles.mainframeProWindow}>
+        <div className={styles.mainframeProHeader}>
+          <div className={styles.mainframeProControls}>
+            <div className={classNames(styles.mainframeProControl, styles.mainframeProControlMinimize)}></div>
+            <div className={classNames(styles.mainframeProControl, styles.mainframeProControlMaximize)}></div>
+          </div>
+          <div className={styles.mainframeProTitle}>
+            {fileName.length > 0 ? (
+              <div className={styles.mainframeProTitleText}>
+                <input
+                  type="text"
+                  value={fileName}
+                  onChange={(event) => setFileName(event.target.value)}
+                  spellCheck={false}
+                  tabIndex={-1}
+                  className={styles.mainframeProTitleInput}
+                />
+              </div>
+            ) : flashShown ? null : (
+              <div className={styles.mainframeProTitleText} data-ignore-in-export>
+                <input
+                  type="text"
+                  value={fileName}
+                  onChange={(event) => setFileName(event.target.value)}
+                  spellCheck={false}
+                  tabIndex={-1}
+                  placeholder="Untitled-1"
+                  className={styles.mainframeProTitleInput}
+                />
+              </div>
+            )}
+          </div>
+          <div className={styles.mainframeProControls}>
+            <div className={classNames(styles.mainframeProControl, styles.mainframeProControlClose)}></div>
+          </div>
+        </div>
+        <div className={styles.mainframeProMenuBar}>
+          <span className={styles.mainframeProMenuItem}>File</span>
+          <span className={styles.mainframeProMenuItem}>Edit</span>
+          <span className={styles.mainframeProMenuItem}>View</span>
+          <span className={styles.mainframeProMenuItem}>Help</span>
+        </div>
+        <div className={styles.mainframeProContent}>
+          <Editor />
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const CloudflareFrame = () => {
   const darkMode = useAtomValue(themeDarkModeAtom);
   const [padding] = useAtom(paddingAtom);
@@ -894,6 +987,10 @@ const Frame = ({ resize = true }: { resize?: boolean }) => {
         return <CloudflareFrame />;
       case THEMES.stripe.id:
         return <StripeFrame />;
+      case THEMES.mainframe.id:
+        return <MainframeFrame />;
+      case THEMES["mainframe-pro"].id:
+        return <MainframeProFrame />;
       default:
         return <DefaultFrame />;
     }
