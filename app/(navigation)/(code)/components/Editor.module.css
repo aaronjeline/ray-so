@@ -134,6 +134,11 @@
   color: var(--ray-foreground);
 }
 
+.berkeleyMono {
+  font-family: "Berkeley Mono", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", monospace;
+  font-weight: 400;
+}
+
 .jetBrainsMono {
   font-family: var(--font-jetbrainsmono), "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", monospace;
   font-weight: 500;

@@ -1610,7 +1610,7 @@ const themeBackgroundAtom = atom<string>((get) => {
   return `linear-gradient(140deg, ${from}, ${to})`;
 });
 
-const themeFontAtom = atom<Font | null>((get) => get(themeAtom)?.font || "jetbrains-mono");
+const themeFontAtom = atom<Font | null>((get) => get(themeAtom)?.font || "berkeley-mono");
 
 const themeLineNumbersAtom = atom<boolean>((get) => {
   const theme = get(themeAtom);

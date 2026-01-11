@@ -1,6 +1,7 @@
 import { atomWithHash } from "jotai-location";
 
 export const FONTS = [
+  "berkeley-mono",
   "jetbrains-mono",
   "geist-mono",
   "ibm-plex-mono",

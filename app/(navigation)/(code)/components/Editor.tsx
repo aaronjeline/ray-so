@@ -118,6 +118,7 @@ function handleBracketClose(textarea: HTMLTextAreaElement) {
 }
 
 const fontMap = {
+  "berkeley-mono": styles.berkeleyMono,
   "jetbrains-mono": styles.jetBrainsMono,
   "geist-mono": styles.geistMono,
   "ibm-plex-mono": styles.ibmPlexMono,
