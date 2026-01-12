@@ -1290,14 +1290,14 @@
 /* Mainframe Theme Frame - CDE/Motif Style */
 
 .mainframeFrame {
-  background: #f8eac7;
+  background: #fdf8f0;
 }
 
 .mainframeWindow {
   position: relative;
   border: 3px solid;
   border-color: #fff8e7 #8b7355 #8b7355 #fff8e7;
-  background: #f8eac7;
+  background: #ead5b0;
   box-shadow:
     inset 2px 2px 0 rgba(255, 255, 255, 0.3),
     inset -2px -2px 0 rgba(0, 0, 0, 0.15);
@@ -1322,7 +1322,7 @@
 /* Mainframe Pro Theme Frame - Full CDE/Motif Window */
 
 .mainframeProFrame {
-  background: #f8eac7;
+  background: #fdf8f0;
 }
 
 .mainframeProWindow {
@@ -1432,7 +1432,7 @@
   border: 2px solid;
   border-color: #6b5344 #fff8e7 #fff8e7 #6b5344;
   margin: 4px;
-  background: #f8eac7;
+  background: #ead5b0;
 }
 
 .mainframeProFrameLightMode {
